@@ -1,0 +1,14 @@
+{
+  "info": { "name": "Pulseboard API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json" },
+  "variable": [{ "key": "baseUrl", "value": "http://localhost:5000/api" }, { "key": "token", "value": "" }],
+  "item": [
+    { "name": "Register", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/auth/register", "body": { "mode": "raw", "raw": "{\n  \"name\": \"Ada Lovelace\",\n  \"email\": \"ada@example.com\",\n  \"password\": \"securepass123\"\n}" } } },
+    { "name": "Login", "request": { "method": "POST", "header": [{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/auth/login", "body": { "mode": "raw", "raw": "{\n  \"email\": \"ada@example.com\",\n  \"password\": \"securepass123\"\n}" } } },
+    { "name": "Tasks", "item": [
+      { "name": "Get tasks", "request": { "method": "GET", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/tasks?page=1&limit=10&search=&status=&priority=&sort=createdAt" } },
+      { "name": "Create task", "request": { "method": "POST", "header": [{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/tasks", "body": { "mode": "raw", "raw": "{\n \"title\":\"Ship portfolio\", \"description\":\"Review final copy\", \"priority\":\"High\", \"status\":\"Pending\", \"dueDate\":\"2030-01-01\"\n}" } } },
+      { "name": "Update task", "request": { "method": "PUT", "header": [{"key":"Authorization","value":"Bearer {{token}}"},{"key":"Content-Type","value":"application/json"}], "url": "{{baseUrl}}/tasks/:id" } },
+      { "name": "Delete task", "request": { "method": "DELETE", "header": [{"key":"Authorization","value":"Bearer {{token}}"}], "url": "{{baseUrl}}/tasks/:id" } }
+    ]}
+  ]
+}

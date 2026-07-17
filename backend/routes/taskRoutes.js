@@ -1,0 +1,2 @@
+import { Router } from 'express'; import { protect } from '../middleware/auth.js'; import { getTasks, createTask, updateTask, deleteTask } from '../controllers/taskController.js'; import { validate, taskSchema } from '../utils/validation.js';
+const router = Router(); router.use(protect); router.route('/').get(getTasks).post(validate(taskSchema), createTask); router.route('/:id').put(validate(taskSchema), updateTask).delete(deleteTask); export default router;
